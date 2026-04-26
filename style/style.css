@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap');
+
+:root {
+    --cor-texto: #ff0505;
+    --cor-texto-claro: #ffee05;
+    --cor-principal: #ffee05;
+    --cor-barra-titulo: #ff0505;
+    --fonte: "Libre Baskerville", serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--cor-texto);
+    font-family: var(--fonte);
+    line-height: 1.6;
+    background-color: white;
+}
+
+/* --- CABEÇALHO --- */
+.cabecalho {
+    text-align: center;
+    background-color: var(--cor-principal);
+    padding: 60px 0;
+    margin-bottom: 80px; /* Espaço para a logo "respirar" */
+    position: relative;
+}
+
+.logo {
+    width: 200px;
+    height: auto;
+    position: absolute;
+    bottom: -100px; /* Metade para fora */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+/* --- MENU DE CATEGORIAS --- */
+.menu-categorias {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.lista-categorias {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    list-style: none;
+    padding: 0 15px;
+    gap: 12px;
+    scrollbar-width: none;
+}
+
+.lista-categorias::-webkit-scrollbar { display: none; }
+
+.lista-categorias li a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--cor-principal);
+    color: var(--cor-texto);
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.lista-categorias li a:active, .lista-categorias li a:focus {
+    background-color: var(--cor-principal);
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.apresentacao {
+    padding: 20px 5%;
+}
+
+section {
+    scroll-margin-top: 100px; /* Evita que o menu tape o título ao clicar */
+    margin-bottom: 40px;
+}
+
+.destatque_genero {
+    text-align: center;
+    padding: 12px;
+    color: var(--cor-texto-claro);
+    background-color: var(--cor-barra-titulo);
+    border-radius: 8px;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+/* --- GRID DE SABORES --- */
+.sabores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.apresentacao__links_navegacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 100px;
+    padding: 15px;
+    border: 2px solid var(--cor-texto);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--cor-texto);
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.apresentacao__links_navegacao:hover {
+    background-color: var(--cor-principal);
+}
+
+.blog_imagem {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 6px;
+}
+
+/* --- BOTÃO WHATSAPP --- */
+.btn-whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366;
+    color: white;
+    text-decoration: none;
+    width: 60px;  /* Altura e largura iguais para ser um círculo */
+    height: 60px;
+    border-radius: 50%; /* Faz o botão ser perfeitamente redondo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: 0.3s;
+    font-size: 0; /* Esconde qualquer texto que sobrar */
+}
+
+.icone-wa { 
+    width: 35px; 
+    height: 35px;
+    object-fit: contain;
+}
+
+/* --- RODAPÉ --- */
+.rodape {
+    text-align: center;
+    background-color: var(--cor-principal);
+    padding: 25px;
+    margin-top: 50px;
+    font-weight: bold;
+}
+
+/* --- RESPONSIVIDADE (CELULAR) --- */
+@media (max-width: 1200px) {
+    .sabores { grid-template-columns: 1fr; }
+    
+    .logo { width: 150px; bottom: -75px; }
+    
+    .cabecalho { margin-bottom: 60px; }
+    
+    .apresentacao__links_navegacao { font-size: 0.9rem; }
+    
+    .btn-whatsapp {
+        width: 60px; 
+        height: 60px;
+        font-size: 0;
+    }
+    
+    .icone-wa {
+        width: 35px;
+        height: 35px;
+    }
+}
